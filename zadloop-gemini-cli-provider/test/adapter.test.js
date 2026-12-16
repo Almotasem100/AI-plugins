@@ -608,7 +608,7 @@ for (const [name, chunks, expected] of [
 test("declared peer range keeps supported host versions and accepts rc.2", async () => {
   const pkg = JSON.parse(await readFile(new URL("../package.json", import.meta.url), "utf8"))
   const declared = pkg.peerDependencies["@deepseek-ai/dsh-llm"].split("||").map((entry) => entry.trim())
-  for (const version of ["0.2.1-rc.2", "0.2.2-rc.1", "0.2.2-rc.2"]) assert.ok(declared.includes(version), version)
+  for (const version of ["0.2.1-rc.2", "0.2.2-rc.1", "0.2.2-rc.2", "0.2.3-alpha.4"]) assert.ok(declared.includes(version), version)
 })
 
 test("WebSocket disconnect abort is distinguished from user cancellation and preserves partial output", { timeout: 5000 }, async (t) => {
